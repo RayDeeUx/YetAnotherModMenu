@@ -1,5 +1,5 @@
 {
-	"geode": "5.7.0",
+	"geode": "5.10.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,10 @@
 	},
 	"id": "raydeeux.yetanotherqolmod",
 	"name": "YetAnotherModMenu",
-	"version": "v1.0.11",
+	"version": "v1.0.12",
 	"developer": "RayDeeUx",
 	"description": "The Smallest Free Geode Mod Menu!",
-	"repository": "https://github.com/RayDeeUx/YetAnotherModMenu",
+	"repository": "https://codeberg.org/RayDeeUx/YetAnotherModMenu",
 	"tags": ["cheat", "gameplay", "utility", "customization", "universal"],
 	"settings": {
 		"enabled-header": {
