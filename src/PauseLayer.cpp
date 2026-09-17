@@ -6,6 +6,15 @@
 #include "Manager.hpp"
 #include "Utils.hpp"
 
+#define ML5_ICON_GALLERY_QUERY_SELECTOR_VARIANT_1 "ml5.icon-gallery/icon-gallery-menu > ml5.icon-gallery/Icon-Gallery-Button"
+#define ML5_ICON_GALLERY_QUERY_SELECTOR_VARIANT_2 "ml5.icon-gallery/icon-gallery-menu > Icon-Gallery-Button"
+#define ML5_ICON_GALLERY_QUERY_SELECTOR_VARIANT_3 "icon-gallery-menu > ml5.icon-gallery/Icon-Gallery-Button"
+#define ML5_ICON_GALLERY_QUERY_SELECTOR_VARIANT_4 "icon-gallery-menu > Icon-Gallery-Button"
+#define ML5_ICON_GALLERY_QUERY_SELECTOR_VARIANT_5 "ml5.icon-gallery/icon-gallery-menu > ml5.icon-gallery/icon-gallery-button"
+#define ML5_ICON_GALLERY_QUERY_SELECTOR_VARIANT_6 "ml5.icon-gallery/icon-gallery-menu > icon-gallery-button"
+#define ML5_ICON_GALLERY_QUERY_SELECTOR_VARIANT_7 "icon-gallery-menu > ml5.icon-gallery/icon-gallery-button"
+#define ML5_ICON_GALLERY_QUERY_SELECTOR_VARIANT_8 "icon-gallery-menu > icon-gallery-button"
+
 using namespace geode::prelude;
 
 class GaragePopup final : public Popup {
@@ -18,6 +27,22 @@ class GaragePopup final : public Popup {
 			if (!m_garageLayer) return false;
 			m_garageLayer->setUserObject("from-pauselayer"_spr, CCBool::create(true));
 			m_garageLayer->setUserFlag("from-pauselayer"_spr, true);
+
+			if (auto iconGallery = typeinfo_cast<CCMenuItemSpriteExtra*>(m_garageLayer->querySelector(ML5_ICON_GALLERY_QUERY_SELECTOR_VARIANT_4))) {
+				iconGallery->m_pfnSelector = nullptr;
+				iconGallery->m_pListener = nullptr;
+				iconGallery->addActivateCallback([](auto _) {
+					FLAlertLayer::create("YetAnotherModMenu", "The Icon Gallery is unavailable. You're currently in a level.\n\nLa galeria de iconos no esta disponible. Estas dentro de un nivel.", "I Understand (Lo Entiendo)")->show();
+				});
+			}
+
+			if (auto sog = typeinfo_cast<CCMenuItemSpriteExtra*>(m_garageLayer->querySelector("capeling.soggy-mod/soggy-menu > capeling.soggy-mod/soggy-button"))) {
+				sog->m_pfnSelector = nullptr;
+				sog->m_pListener = nullptr;
+				sog->addActivateCallback([](auto _) {
+					FLAlertLayer::create("YetAnotherModMenu", "You're currently in a level. Soggy Cat is waiting for you once you leave this level.", "I Understand")->show();
+				});
+			}
 
 			this->addChild(m_garageLayer);
 			this->setID("GaragePopup"_spr);
@@ -36,9 +61,12 @@ class GaragePopup final : public Popup {
 			this->setUserFlag("undefined0.draggable-popups/undraggable-popup", true);
 			this->setUserFlag("chs000.customizepopupanimation/dont-animate", true);
 
+			Manager::getSharedInstance()->isPauseShop = true;
+
 			return true;
 		}
 		void transitionFinished() {
+			Manager::getSharedInstance()->isPauseShop = false;
 			this->removeMeAndCleanup();
 			if (PauseLayer* pause = CCScene::get()->getChildByType<PauseLayer>(0)) {
 				pause->setKeyboardEnabled(true);
@@ -63,7 +91,6 @@ class GaragePopup final : public Popup {
 				CCMoveTo::create(0.25, {0, CCDirector::sharedDirector()->getWinSize().height + 5}),
 				CCCallFunc::create(this, callfunc_selector(GaragePopup::transitionFinished))
 			));
-			Manager::getSharedInstance()->isPauseShop = false;
 		}
 		void show() override {
 			if (m_noElasticity) return Popup::show();
@@ -105,7 +132,6 @@ class $modify(MyPauseLayer, PauseLayer) {
 			garage->show();
 			this->setKeyboardEnabled(false);
 			this->setKeypadEnabled(false);
-			Manager::getSharedInstance()->isPauseShop = true;
 			GameManager::get()->m_sceneEnum = Manager::getSharedInstance()->originalSceneEnumValue;
 		} else {
 			FLAlertLayer::create("Oh no!", "You're unable to access the Icon Kit!", "Close")->show();
@@ -115,26 +141,12 @@ class $modify(MyPauseLayer, PauseLayer) {
 
 class $modify(MyGJGarageLayer, GJGarageLayer) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("GJGarageLayer::onShop", -3999);
+		(void) self.setHookPriority("GJGarageLayer::onShop", Priority::Replace);
 		(void) self.setHookPriority("GJGarageLayer::onSelect", -3999);
 	}
 	void onShop(CCObject *sender) {
 		if (!Utils::modEnabled() || !Manager::getSharedInstance()->garageInPauseMenu || !PlayLayer::get() || !this->getUserObject("from-pauselayer"_spr)) return GJGarageLayer::onShop(sender);
-		const auto manager = Manager::getSharedInstance();
-		GJShopLayer* shop = GJShopLayer::create(ShopType::Normal);
-
-		if (!shop) return FLAlertLayer::create("Oh no!", "You're unable to access the Shop!", "Close")->show();
-
-		// fake bounce in transition
-		shop->stopAllActions();
-		shop->setPosition({0, CCDirector::get()->getWinSize().height});
-		shop->runAction(CCEaseBounceOut::create(CCMoveTo::create(0.5f, {0, 0})));
-
-		shop->setUserObject("from-pauselayer"_spr, CCBool::create(true));
-		shop->setUserFlag("from-pauselayer"_spr, true);
-		CCScene* currScene = CCScene::get();
-		currScene->addChild(shop);
-		shop->setZOrder(currScene->getHighestChildZ() + 2);
+		FLAlertLayer::create("YetAnotherModMenu", "You're in a level, so you're unable to access the Shop!", "I Understand")->show();
 	}
 	void onSelect(CCObject* sender) {
 		GJGarageLayer::onSelect(sender);
@@ -263,30 +275,5 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
 		if (!playerToModify) return;
 		playerToModify->m_hasGlow = static_cast<CCMenuItemToggler*>(sender)->isToggled();
 		playerToModify->updatePlayerGlow();
-	}
-};
-
-class $modify(MyGJShopLayer, GJShopLayer) {
-	static void onModify(auto& self) {
-		(void) self.setHookPriority("GJShopLayer::onBack", -3999);
-	}
-	void onBack(CCObject* sender) {
-		if (!Utils::modEnabled() || !Manager::getSharedInstance()->garageInPauseMenu || !PlayLayer::get() || !this->getUserObject("from-pauselayer"_spr)) return GJShopLayer::onBack(sender);
-		// fake move up transition
-		this->stopAllActions();
-		this->runAction(CCSequence::createWithTwoActions(
-			CCMoveTo::create(0.25f, {0, CCDirector::get()->getWinSize().height + 5}),
-			CCCallFunc::create(this, callfunc_selector(GJShopLayer::removeFromParent)))
-		);
-	}
-};
-
-class $modify(MyFMODAudioEngine, FMODAudioEngine) {
-	static void onModify(auto& self) {
-		(void) self.setHookPriority("FMODAudioEngine::playMusic", -3999);
-	}
-	void playMusic(gd::string path, bool shouldLoop, float fadeInTime, int channel) {
-		if (Utils::modEnabled() && Manager::getSharedInstance()->garageInPauseMenu && Manager::getSharedInstance()->isPauseShop) return;
-		FMODAudioEngine::playMusic(path, shouldLoop, fadeInTime, channel);
 	}
 };
