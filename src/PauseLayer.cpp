@@ -63,6 +63,7 @@ class GaragePopup final : public Popup {
 				CCMoveTo::create(0.25, {0, CCDirector::sharedDirector()->getWinSize().height + 5}),
 				CCCallFunc::create(this, callfunc_selector(GaragePopup::transitionFinished))
 			));
+			Manager::getSharedInstance()->isPauseShop = false;
 		}
 		void show() override {
 			if (m_noElasticity) return Popup::show();
@@ -104,6 +105,7 @@ class $modify(MyPauseLayer, PauseLayer) {
 			garage->show();
 			this->setKeyboardEnabled(false);
 			this->setKeypadEnabled(false);
+			Manager::getSharedInstance()->isPauseShop = true;
 			GameManager::get()->m_sceneEnum = Manager::getSharedInstance()->originalSceneEnumValue;
 		} else {
 			FLAlertLayer::create("Oh no!", "You're unable to access the Icon Kit!", "Close")->show();
@@ -119,9 +121,7 @@ class $modify(MyGJGarageLayer, GJGarageLayer) {
 	void onShop(CCObject *sender) {
 		if (!Utils::modEnabled() || !Manager::getSharedInstance()->garageInPauseMenu || !PlayLayer::get() || !this->getUserObject("from-pauselayer"_spr)) return GJGarageLayer::onShop(sender);
 		const auto manager = Manager::getSharedInstance();
-		manager->isPauseShop = true;
-		GJShopLayer *shop = GJShopLayer::create(ShopType::Normal);
-		manager->isPauseShop = false;
+		GJShopLayer* shop = GJShopLayer::create(ShopType::Normal);
 
 		if (!shop) return FLAlertLayer::create("Oh no!", "You're unable to access the Shop!", "Close")->show();
 
