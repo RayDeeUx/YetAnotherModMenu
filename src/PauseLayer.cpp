@@ -110,7 +110,7 @@ class $modify(MyPauseLayer, PauseLayer) {
 	void customSetup() {
 		PauseLayer::customSetup();
 		Manager::getSharedInstance()->originalSceneEnumValue = GameManager::get()->m_sceneEnum;
-		CCNode* leftButtonMenu = this->getChildByID("left-button-menu");
+		CCNode* leftButtonMenu = this->getChildByIDRecursive("left-button-menu");
 		if (!leftButtonMenu) return;
 		#ifdef GEODE_IS_MOBILE
 		Utils::addButtonToNode(leftButtonMenu, this, menu_selector(MyPauseLayer::onYAMMSettings));
