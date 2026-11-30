@@ -79,8 +79,8 @@ $on_mod(Loaded) {
 	listenForSettingChanges<bool>("filth", [](bool filth) {
 		Manager::getSharedInstance()->filth = filth;
 	});
-	listenForSettingChanges<std::filesystem::path>("filthyPath", [](std::filesystem::path filthyPath) {
-		Manager::getSharedInstance()->filthyPath = std::move(filthyPath);
+	listenForSettingChanges<asp::fs::Path>("filthyPath", [](asp::fs::Path filthyPath) {
+		Manager::getSharedInstance()->filthyPath = filthyPath.toStdPath().unwrapOr(std::filesystem::path{});
 	});
 	listenForKeybindSettingPresses("open-settings", [](Keybind const& keybind, bool down, bool repeat, double timestamp) {
 		if (!down || repeat) return  ListenerResult::Propagate;

@@ -1,5 +1,6 @@
 #pragma once
 #include "Utils.hpp"
+#include <asp/fs/std.hpp>
 
 // Manager.hpp structure by acaruso
 // reused with explicit permission and strong encouragement

@@ -15,7 +15,7 @@ namespace Utils {
 
 	std::string getString(const std::string_view setting, bool isPath) {
 		if (!isPath) return getSetting<std::string>(setting);
-		return geode::utils::string::pathToString(getSetting<std::filesystem::path>(setting));
+		return getSetting<asp::fs::Path>(setting).string();
 	}
 
 	ccColor3B getColor(const std::string_view setting) { return getSetting<ccColor3B>(setting); }
@@ -74,6 +74,6 @@ namespace Utils {
 	#endif
 
 	bool isSupportedFMODExtension(const std::string& path) {
-		return std::filesystem::exists(path) && !path.empty() && (path.ends_with(".mp3") || path.ends_with(".wav") || path.ends_with(".ogg") || path.ends_with(".oga") || path.ends_with(".flac"));
+		return std::filesystem::exists(path) && !path.empty() && (path.ends_with("mp3") || path.ends_with("wav") || path.ends_with("ogg") || path.ends_with("oga") || path.ends_with("flac"));
 	}
 }

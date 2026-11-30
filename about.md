@@ -20,8 +20,4 @@ Features:
 
 <mod:zsa.percentage-toggle>
 
-## <cy>Disclaimer</c>
-
-As Geode v5 has been released (in *some* form), some of this mod's features ***__<c-FF0000>may</c>__*** be removed from this mod and merged into [Eclipse Menu](mod:eclipse.eclipse-menu) in future updates.
-
 This [Geode mod](https://geode-sdk.org) is licensed under LGPLv2.
