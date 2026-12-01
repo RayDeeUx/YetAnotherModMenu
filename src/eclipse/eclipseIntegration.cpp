@@ -29,6 +29,7 @@ $on_mod(Loaded) {
 		createToggleSettingInTab("showBestPercent", tab);
 
 		createToggleSettingInTab("noWavePulse", tab);
+		/*
 		tab.addInputFloat(
 			"wavePulseSize"_spr, "Wave Trail Width",
 			[](float wavePulseSize) {
@@ -43,8 +44,10 @@ $on_mod(Loaded) {
 			Manager::getSharedInstance()->wavePulseSize = wavePulseSize;
 			eclipse::config::setInternal<float>("wavePulseSize"_spr, wavePulseSize);
 		});
+		*/
 
 		createToggleSettingInTab("trailLength", tab);
+		/*
 		tab.addInputFloat(
 			"trailLengthModifier"_spr, "Trail Length Modifier",
 			[](float trailLengthModifier) {
@@ -59,10 +62,12 @@ $on_mod(Loaded) {
 			Manager::getSharedInstance()->trailLengthModifier = trailLengthModifier;
 			eclipse::config::setInternal<float>("trailLengthModifier"_spr, trailLengthModifier);
 		});
+		*/
 
 		createToggleSettingInTab("garageInPauseMenu", tab, "Made with <3 and massive help from km7.");
 
 		createToggleSettingInTab("traceCoins", tab);
+		/*
 		tab.addInputFloat(
 			"coinTracingThickness"_spr, "Coin Path Thickness",
 			[](float coinTracingThickness) {
@@ -77,8 +82,10 @@ $on_mod(Loaded) {
 			Manager::getSharedInstance()->coinTracingThickness = coinTracingThickness;
 			eclipse::config::setInternal<float>("coinTracingThickness"_spr, coinTracingThickness);
 		});
+		*/
 
 		createToggleSettingInTab("pulseMenuTitle", tab, "USE_MOD_JSON");
+		/*
 		tab.addInputFloat(
 			"pulseScaleFactor"_spr, "Pulsing Menu Node Scale Factor",
 			[](float pulseScaleFactor) {
@@ -93,6 +100,7 @@ $on_mod(Loaded) {
 			Manager::getSharedInstance()->pulseScaleFactor = pulseScaleFactor;
 			eclipse::config::setInternal<float>("pulseScaleFactor"_spr, pulseScaleFactor);
 		});
+		*/
 
 		createToggleSettingInTab("filth", tab, "USE_MOD_JSON");
 	});
